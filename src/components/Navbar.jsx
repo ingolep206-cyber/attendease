@@ -1,0 +1,4 @@
+import { Menu, Search, Bell } from 'lucide-react';
+export default function Navbar({title,onMenu,profile}) {
+ return <header className="topbar"><div className="topbar-left"><button className="icon-btn menu-trigger" onClick={onMenu}><Menu/></button><div><h1>{title}</h1><p>{new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p></div></div><div className="topbar-actions"><label className="search-box"><Search size={16}/><input placeholder="Search subjects…" onChange={e=>window.dispatchEvent(new CustomEvent('attendease-search',{detail:e.target.value}))}/><kbd>⌘ K</kbd></label><button className="icon-btn notification-btn" title="Notifications are managed in settings"><Bell size={18}/></button><div className="avatar top-avatar">{(profile?.full_name||'S').slice(0,1).toUpperCase()}</div></div></header>;
+}

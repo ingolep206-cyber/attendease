@@ -1,0 +1,1 @@
+export default function LoadingSpinner({ label = 'Loading your workspace…' }) { return <div className="loading-wrap"><span className="spinner"/><span>{label}</span></div>; }

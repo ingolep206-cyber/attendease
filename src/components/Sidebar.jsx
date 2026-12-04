@@ -1,0 +1,8 @@
+import { NavLink } from 'react-router-dom';
+import { LayoutDashboard, BookOpen, ClipboardCheck, CalendarDays, BarChart3, Settings, GraduationCap, X } from 'lucide-react';
+const links=[['/','Dashboard',LayoutDashboard],['/subjects','My Subjects',BookOpen],['/attendance','Attendance',ClipboardCheck],['/calendar','Calendar',CalendarDays],['/reports','Reports',BarChart3],['/settings','Settings',Settings]];
+export default function Sidebar({open,onClose,profile,user}) {
+ return <><div className={`sidebar-scrim ${open?'show':''}`} onClick={onClose}/><aside className={`sidebar ${open?'sidebar-open':''}`}><div className="brand"><div className="brand-mark"><GraduationCap size={22}/></div><span>Attend<span className="brand-accent">Ease</span></span><button className="icon-btn mobile-close" onClick={onClose}><X/></button></div>
+ <div className="nav-caption">WORKSPACE</div><nav>{links.map(([to,label,Icon])=><NavLink end={to==='/'} key={to} to={to} onClick={onClose} className={({isActive})=>`nav-link ${isActive?'active':''}`}><Icon size={18}/>{label}</NavLink>)}</nav>
+ <div className="sidebar-bottom"><div className="profile-mini"><div className="avatar">{(profile?.full_name||user?.email||'S').slice(0,1).toUpperCase()}</div><div><strong>{profile?.full_name||'Student'}</strong><span>{user?.email||''}</span></div></div><div className="sidebar-note">Your attendance, under control.</div></div></aside></>;
+}
